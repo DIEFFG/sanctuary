@@ -22,6 +22,7 @@ a{color:inherit}p{max-width:62ch}
 .btn{display:inline-block;padding:.8rem 1.4rem;border-radius:999px;font-weight:700;text-decoration:none;background:var(--sun);color:var(--ink);border:2px solid var(--sun)}
 .btn.line{background:none;color:inherit;border-color:currentColor}
 .tag{display:inline-block;font-size:.8rem;border:1px dashed currentColor;border-radius:6px;padding:0 .45rem;opacity:.8;font-weight:500}
+[hidden]{display:none!important}
 .btn{position:relative;overflow:hidden;isolation:isolate;cursor:pointer;transition:translate .2s ease-out,color .3s,border-color .3s,box-shadow .3s}
 .btn::before{content:"";position:absolute;z-index:-1;left:-10%;width:120%;aspect-ratio:1;top:100%;border-radius:42%;background:#fff;transition:top .55s cubic-bezier(.6,0,.2,1),rotate .8s}
 .btn:hover{box-shadow:0 10px 22px #1d143040;color:var(--ink)}.btn:hover::before,.btn:focus-visible::before{top:-60%;rotate:140deg}.btn:focus-visible{color:var(--ink)}
@@ -100,6 +101,7 @@ h1{font-size:clamp(2.7rem,5.4vw,4.9rem);font-weight:700;line-height:1;margin-bot
 <div class="next"><div class="wrap">
 <div><span id="nextLabel">Next gathering</span><strong id="nextName">See service times below</strong></div>
 <div id="count" role="timer"></div>
+<a class="btn line" id="nextJoin" target="_blank" rel="noopener" hidden>Join online</a>
 </div></div>
 
 <svg class="liquid" style="background:var(--sun)" viewBox="0 0 1440 70" preserveAspectRatio="none" aria-hidden="true"><path fill="var(--wash)" d="M0 40C240 0 480 80 720 40S1200 0 1440 40V70H0Z"><animate attributeName="d" dur="9s" repeatCount="indefinite" values="M0 40C240 0 480 80 720 40S1200 0 1440 40V70H0Z;M0 30C240 70 480 0 720 30S1200 70 1440 30V70H0Z;M0 40C240 0 480 80 720 40S1200 0 1440 40V70H0Z"/></path></svg>
@@ -130,9 +132,9 @@ h1{font-size:clamp(2.7rem,5.4vw,4.9rem);font-weight:700;line-height:1;margin-bot
 @media(max-width:860px){.watch{grid-template-columns:1fr}}
 </style>
 <section id="watch"><div class="wrap watch">
-<div class="screen" id="screen"><p>Your latest message will play here.</p></div>
+<div class="screen" id="screen"><p>Watch our messages on YouTube.<br><br><a class="btn" href="https://youtube.com/@thechristiansanctuary" target="_blank" rel="noopener">Open our channel</a></p></div>
 <div><h2 class="reveal" id="sTitle">Latest message</h2><p id="sMeta">Missed a Sunday? Catch up from wherever you are.</p>
-<p style="margin-top:1.5rem"><a class="btn line" data-app>All sermons</a></p></div>
+<p style="margin-top:1.5rem"><a class="btn line" data-app>All sermons</a> <a class="btn line" href="https://youtube.com/@thechristiansanctuary" target="_blank" rel="noopener">YouTube channel</a></p></div>
 </div></section>
 
 <style>
@@ -214,11 +216,13 @@ h1{font-size:clamp(2.7rem,5.4vw,4.9rem);font-weight:700;line-height:1;margin-bot
 <svg class="liquid" style="background:var(--paper)" viewBox="0 0 1440 70" preserveAspectRatio="none" aria-hidden="true"><path fill="var(--ink)" d="M0 40C240 0 480 80 720 40S1200 0 1440 40V70H0Z"><animate attributeName="d" dur="9s" repeatCount="indefinite" values="M0 40C240 0 480 80 720 40S1200 0 1440 40V70H0Z;M0 30C240 70 480 0 720 30S1200 70 1440 30V70H0Z;M0 40C240 0 480 80 720 40S1200 0 1440 40V70H0Z"/></path></svg>
 <style>
 footer{background:var(--ink);color:#e4dcf3;padding:56px 0}
+#socials{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
 footer .wrap{display:flex;flex-wrap:wrap;gap:40px;justify-content:space-between}
 </style>
 <footer><div class="wrap">
 <div><svg width="72" height="72" viewBox="0 0 200 200" aria-hidden="true"><path fill="#e9b320" d="M100.0 4.0L106.5 60.0L100.0 60.0Z"/><path fill="#b98200" d="M100.0 4.0L93.5 60.0L100.0 60.0Z"/><path fill="#e9b320" d="M100.0 196.0L93.5 140.0L100.0 140.0Z"/><path fill="#b98200" d="M100.0 196.0L106.5 140.0L100.0 140.0Z"/><path fill="#e9b320" d="M198.0 102.0L150.0 107.5L150.0 102.0Z"/><path fill="#b98200" d="M198.0 102.0L150.0 96.5L150.0 102.0Z"/><path fill="#e9b320" d="M2.0 102.0L50.0 96.5L50.0 102.0Z"/><path fill="#b98200" d="M2.0 102.0L50.0 107.5L50.0 102.0Z"/><path fill="#e9b320" d="M155.2 46.8L137.5 71.6L133.9 68.1Z"/><path fill="#b98200" d="M155.2 46.8L130.4 64.5L133.9 68.1Z"/><path fill="#e9b320" d="M155.2 157.2L130.4 139.5L133.9 135.9Z"/><path fill="#b98200" d="M155.2 157.2L137.5 132.4L133.9 135.9Z"/><path fill="#e9b320" d="M44.8 157.2L62.5 132.4L66.1 135.9Z"/><path fill="#b98200" d="M44.8 157.2L69.6 139.5L66.1 135.9Z"/><path fill="#e9b320" d="M44.8 46.8L69.6 64.5L66.1 68.1Z"/><path fill="#b98200" d="M44.8 46.8L62.5 71.6L66.1 68.1Z"/><g fill="#e9b320"><path d="M68 87C68 79 75 73 98 70C95 73 93 74 91 75L98 75C94 78 92 79 89 80L96 81C90 86 82 87 68 87Z"/><circle cx="72" cy="73" r="4.5"/><g transform="matrix(-1 0 0 1 200 0)"><path d="M68 87C68 79 75 73 98 70C95 73 93 74 91 75L98 75C94 78 92 79 89 80L96 81C90 86 82 87 68 87Z"/><circle cx="72" cy="73" r="4.5"/></g></g><rect x="52" y="103" width="96" height="5" rx="2.5" fill="#b98200"/><path fill="#e9b320" d="M66 89H134V96H128V124H129V132H121V124H79V132H71V124H72V96H66Z"/><rect x="80" y="111" width="40" height="8" fill="none" stroke="#fff4cf" stroke-width="1.8"/><rect x="58" y="101" width="84" height="3" fill="#b98200"/></svg><h3>The Christian Sanctuary</h3><p>I am Sanctuary. We are Sanctuary.<br>Word &middot; Worship &middot; Fellowship</p></div>
 <div><h3>Visit or call</h3><p>4 Harmony Hall Road, Gasparillo<br>1 (868) 735-8788</p></div>
+<div><h3>Follow us</h3><p id="socials"></p></div>
 <div><h3>Giving</h3><p>Ways to give to be added</p></div>
 </div></footer>
 
@@ -229,7 +233,13 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:40px;justify-content:space-between}
 var SITE = {
   appUrl: "https://dieffg.github.io/church/",
   dataUrl: "",   // optional web address returning JSON with "sermon" and/or "events"
-  bibleStudyLink: "",   // paste the online Bible study meeting link here
+  bibleStudyLink: "https://meet.google.com/jmt-qqow-uzi",   // online Bible study meeting
+  socials: {     // paste a link to make its button appear
+    YouTube: "https://youtube.com/@thechristiansanctuary",
+    Facebook: "",
+    Instagram: "",
+    TikTok: ""
+  },
   services: [    // day: 0 = Sunday. Times are 24-hour, Trinidad time
     {day:0, time:"10:00", name:"Sunday Service", when:"Every Sunday", where:"4 Harmony Hall Road, Gasparillo", length:120},
     {day:2, time:"20:00", name:"Online Bible Study", when:"Every Tuesday", where:"Online", length:60, online:true},
@@ -272,6 +282,8 @@ function tick(){
   });
   if(!best) return;
   var left=best.at-now;
+  var join=!!best.s.online && /^https:/.test(SITE.bibleStudyLink);
+  $("nextJoin").hidden=!join; if(join) $("nextJoin").href=SITE.bibleStudyLink;
   $("nextLabel").textContent = left<=0 ? "Happening now" : "Next gathering";
   $("nextName").textContent = best.s.name+", "+DAYS[best.s.day]+" at "+clock(best.s.time);
   var m=Math.ceil(left/60000), days=Math.floor(m/1440), hrs=Math.floor(m%1440/60);
@@ -302,6 +314,8 @@ function render(){
     li.className="reveal"; li.append(box,info);
     if(!e.regular){var a=el("a","RSVP","btn line"); a.href=SITE.appUrl; a.target="_blank"; a.rel="noopener"; li.append(a)}
     return li}));
+  $("socials").replaceChildren.apply($("socials"), Object.keys(SITE.socials).filter(function(k){return /^https:/.test(SITE.socials[k])}).map(function(k){
+    var a=el("a",k,"btn line"); a.href=SITE.socials[k]; a.target="_blank"; a.rel="noopener"; return a}));
   var s=SITE.sermon;
   if(s.title){$("sTitle").textContent=s.title; $("sMeta").textContent=[s.speaker,s.scripture].filter(Boolean).join(", ")}
   if(/^[\w-]{11}$/.test(s.youtubeId||"")){
