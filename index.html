@@ -86,11 +86,14 @@ h1{font-size:clamp(2.7rem,5.4vw,4.9rem);font-weight:700;line-height:1;margin-bot
 @media(max-width:860px){.hgrid{grid-template-columns:1fr}.htext{padding:48px 0}.wall{margin-inline:calc(50% - 50vw);min-height:220px}}
 </style>
 <style>
-/* switched on only when church.jpg has been uploaded next to this page */
-.hero.photo{background:linear-gradient(90deg,#2e1a47f2 0,#2e1a47d9 42%,#2e1a4726 78%),var(--photo) center/cover no-repeat}
+/* switched on when the Settings tab has a heroPhoto link */
+.hero.photo{position:relative}
+.heroPic{position:absolute;inset:0;pointer-events:none}
+.heroPic img{width:100%;height:100%;object-fit:cover}
+.heroPic::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#2e1a47f2 0,#2e1a47d9 42%,#2e1a4726 78%)}
+.hero.photo .hgrid{position:relative;z-index:1;min-height:min(78vh,720px)}
 .hero.photo .wall{visibility:hidden}
-.hero.photo .hgrid{min-height:min(78vh,720px)}
-@media(max-width:860px){.hero.photo{background:linear-gradient(180deg,#2e1a47f2 0,#2e1a47cc 60%,#2e1a4700 100%),var(--photo) center/cover no-repeat}.hero.photo .wall{min-height:260px}}
+@media(max-width:860px){.heroPic::after{background:linear-gradient(180deg,#2e1a47f2 0,#2e1a47cc 60%,#2e1a4700 100%)}.hero.photo .wall{min-height:260px}}
 </style>
 <div class="hero spot" id="top"><div class="wrap hgrid">
 <div class="htext">
@@ -365,7 +368,7 @@ function render(){
   var s=SITE.sermon;
   if(s.title){$("sTitle").textContent=s.title; $("sMeta").textContent=[s.speaker,s.scripture].filter(Boolean).join(", ")}
   if(/^[\w-]{11}$/.test(s.youtubeId||"")){
-    var f=el("iframe"); f.src="https://www.youtube-nocookie.com/embed/"+s.youtubeId; f.title=s.title||"Latest message"; f.allowFullscreen=true; $("screen").replaceChildren(f)}
+    var f=el("iframe"); f.src="https://www.youtube-nocookie.com/embed/"+s.youtubeId+(s.clip?"?"+s.clip+"&rel=0":""); f.title=s.title||"Latest message"; f.allowFullscreen=true; $("screen").replaceChildren(f)}
   else if(web(s.video)||web(s.audio)){
     var box=el("p",s.title); box.append(el("br"),el("br"),out(web(s.video)?"Watch this message":"Listen to this message", web(s.video)?s.video:s.audio)); $("screen").replaceChildren(box)}
 }
@@ -429,6 +432,39 @@ render(); effects(); tick(); setInterval(tick,30000);
 // ---- live content from the church app's Google Sheet ----
 function str(v){return v==null?"":String(v).trim()}
 function youtubeId(u){var m=str(u).match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?(?:.*&)?v=|live\/|embed\/|shorts\/))([\w-]{11})/);return m?m[1]:""}
+// a Google Drive share link becomes a picture link
+function photoUrl(u){
+  u=str(u); if(!web(u)) return "";
+  if(!/^https:\/\/(drive|docs)\.google\.com\//i.test(u)) return u;
+  var m=u.match(/\/d\/([\w-]{20,})/)||u.match(/[?&]id=([\w-]{20,})/);
+  return m ? "https://drive.google.com/thumbnail?id="+m[1]+"&sz=w2000" : "";
+}
+function showPhoto(url){
+  if(!url) return;
+  var img=new Image(); img.alt=""; img.referrerPolicy="no-referrer";
+  img.onload=function(){
+    var hero=$("top"), box=el("div",null,"heroPic");
+    var old=hero.querySelector(".heroPic"); if(old) old.remove();
+    box.append(img); hero.prepend(box); hero.classList.add("photo");
+  };
+  img.onerror=function(){console.warn("heroPhoto could not be loaded. Is the file shared with anyone who has the link?")};
+  img.src=url;
+}
+// seconds from "750", "750s", "12:30", "1:02:15" or "12m30s"
+function seconds(v){
+  v=str(v).toLowerCase(); if(!v) return 0;
+  if(/^\d+(:\d{1,2}){0,2}$/.test(v)) return v.split(":").reduce(function(t,n){return t*60+ +n},0);
+  var m=v.match(/^(?:(\d+)h)?(?:(\d+)m)?(?:(\d+)s)?$/);
+  return m ? (+m[1]||0)*3600+(+m[2]||0)*60+(+m[3]||0) : 0;
+}
+// start= (or t=) and end= added to the video link pick out part of it
+function clip(url){
+  var q={}; (str(url).split("#")[0].split("?")[1]||"").split("&").forEach(function(p){var i=p.indexOf("="); if(i>0) q[p.slice(0,i).toLowerCase()]=p.slice(i+1).replace(/%3a/gi,":")});
+  var start=seconds(q.start||q.t), end=seconds(q.end), out=[];
+  if(start) out.push("start="+start);
+  if(end>start) out.push("end="+end);
+  return out.join("&");
+}
 // "10 AM" or "7:30 PM" or "19:30" becomes "HH:MM"
 function time24(v){
   var m=str(v).match(/^(\d{1,2})(?::(\d{2}))?\s*([ap])?\.?\s*(m\.?)?$/i); if(!m) return "";
@@ -510,13 +546,15 @@ function applyFeed(data){
     f.append(face, el("h3",p.name), el("p",p.role)); return f}));
   $("leaders").hidden=$("leadLink").hidden=!people.length;
 
+  showPhoto(photoUrl(set.heroPhoto));
+
   // sermons arrive newest first
   var m=(data.sermons||[])[0];
   if(m){
     var when=str(m.date) && new Date(str(m.date)+"T12:00:00Z");
     var shown=when && !isNaN(when) ? when.toLocaleDateString("en-GB",{day:"numeric",month:"long",year:"numeric",timeZone:"UTC"}) : "";
     SITE.sermon={title:str(m.title), speaker:str(m.speaker), scripture:[str(m.scripture),shown].filter(Boolean).join(", "),
-      youtubeId:youtubeId(m.videourl), video:str(m.videourl), audio:str(m.audiourl)};
+      youtubeId:youtubeId(m.videourl), clip:clip(m.videourl), video:str(m.videourl), audio:str(m.audiourl)};
   }
 
   var order={urgent:0,high:1,normal:2,low:3};
@@ -538,13 +576,6 @@ function loadFeed(){
     .catch(function(err){console.warn("Live content not loaded:",err)});
 }
 loadFeed();
-
-// show the church photo once church.jpg exists beside this page
-(function(){
-  var pic=new Image();
-  pic.onload=function(){var h=$("top"); h.style.setProperty("--photo",'url("'+pic.src+'")'); h.classList.add("photo")};
-  pic.src="church.jpg";
-})();
 </script>
 </body>
 </html>
