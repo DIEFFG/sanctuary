@@ -87,8 +87,16 @@ h1{font-size:clamp(2.7rem,5.4vw,4.9rem);font-weight:700;line-height:1;margin-bot
 </style>
 <style>
 /* switched on when the Settings tab has a heroPhoto link */
-.hero.photo{position:relative}
-.heroPic{position:absolute;inset:0;pointer-events:none}
+.hero{position:relative}
+.heroPic{position:absolute;inset:0;pointer-events:none;overflow:hidden;container-type:size}
+.hero:not(.photo) .heroPic{opacity:0}
+.heroVid{position:absolute;inset:0;opacity:0;transition:opacity .8s}
+.hero.video .heroVid{opacity:1}
+/* fill the space like a photo would, cropping the edges */
+.heroVid iframe{position:absolute;left:50%;top:50%;width:max(100cqw,177.78cqh);height:max(100cqh,56.25cqw);transform:translate(-50%,-50%);border:0}
+.heroVid video{width:100%;height:100%;object-fit:cover}
+.heroCtl{position:absolute;right:16px;bottom:16px;z-index:2;display:flex;gap:8px}
+.heroCtl button{background:#1d1430b3;color:#fff;border:1px solid #fff9;border-radius:99px;padding:9px 16px;font:500 .95rem Jost,sans-serif;cursor:pointer}
 .heroPic img{width:100%;height:100%;object-fit:cover}
 .heroPic::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#2e1a47f2 0,#2e1a47d9 42%,#2e1a4726 78%)}
 .hero.photo .hgrid{position:relative;z-index:1;min-height:min(78vh,720px)}
@@ -439,16 +447,64 @@ function photoUrl(u){
   var m=u.match(/\/d\/([\w-]{20,})/)||u.match(/[?&]id=([\w-]{20,})/);
   return m ? "https://drive.google.com/thumbnail?id="+m[1]+"&sz=w2000" : "";
 }
+function heroBox(){
+  var hero=$("top"), box=hero.querySelector(".heroPic");
+  if(!box){box=el("div",null,"heroPic"); hero.prepend(box)}
+  return box;
+}
 function showPhoto(url){
   if(!url) return;
   var img=new Image(); img.alt=""; img.referrerPolicy="no-referrer";
-  img.onload=function(){
-    var hero=$("top"), box=el("div",null,"heroPic");
-    var old=hero.querySelector(".heroPic"); if(old) old.remove();
-    box.append(img); hero.prepend(box); hero.classList.add("photo");
-  };
+  img.onload=function(){heroBox().prepend(img); $("top").classList.add("photo")};
   img.onerror=function(){console.warn("heroPhoto could not be loaded. Is the file shared with anyone who has the link?")};
   img.src=url;
+}
+// a muted, repeating video behind the headline (heroVideo in the Settings tab):
+// either a video file (.mp4 or .webm, no branding) or a YouTube link
+function isVideoFile(u){return /\.(mp4|webm)([?#]|$)/i.test(u) && (web(u) || /^[\w .-]+\.(mp4|webm)$/i.test(u))}
+function fileVideo(url){
+  var holder=el("div",null,"heroVid"), v=el("video");
+  v.muted=true; v.defaultMuted=true; v.loop=true; v.autoplay=true; v.playsInline=true; v.setAttribute("muted",""); v.setAttribute("playsinline","");
+  v.setAttribute("aria-label","Welcome video");
+  v.addEventListener("playing",function(){
+    if($("top").classList.contains("video")) return;
+    $("top").classList.add("photo","video");
+    controls({mute:function(){v.muted=true}, unMute:function(){v.muted=false}, setVolume:function(n){v.volume=n/100}, playVideo:function(){v.play()}, pauseVideo:function(){v.pause()}});
+  });
+  v.addEventListener("error",function(){console.warn("heroVideo file could not be played. Check the link."); holder.remove()});
+  v.src=url; holder.append(v); heroBox().append(holder);
+  var go=v.play(); if(go) go.catch(function(){});   // blocked autoplay leaves the picture
+}
+function showVideo(url){
+  var id=youtubeId(url), file=!id && isVideoFile(url); if(!id && !file) return;
+  // visitors who ask for less motion or less data keep the picture
+  if(still || (navigator.connection && navigator.connection.saveData)) return;
+  if(file) return fileVideo(url);
+  var q=clip(url), start=+((q.match(/start=(\d+)/)||[])[1]||0), end=+((q.match(/end=(\d+)/)||[])[1]||0);
+  var part={videoId:id, startSeconds:start}; if(end) part.endSeconds=end;
+  var holder=el("div",null,"heroVid"), mount=el("div"); holder.append(mount); heroBox().append(holder);
+  function build(){
+    var vars={autoplay:1,mute:1,controls:0,playsinline:1,rel:0,disablekb:1,fs:0,iv_load_policy:3,start:start};
+    if(end) vars.end=end;
+    new YT.Player(mount,{videoId:id, host:"https://www.youtube-nocookie.com", playerVars:vars, events:{
+      onReady:function(e){e.target.mute(); e.target.playVideo(); var f=e.target.getIframe(); f.tabIndex=-1; f.title="Welcome video"},
+      onStateChange:function(e){
+        if(e.data===YT.PlayerState.PLAYING && !$("top").classList.contains("video")){$("top").classList.add("photo","video"); controls(e.target)}
+        if(e.data===YT.PlayerState.ENDED) e.target.loadVideoById(part);
+      },
+      onError:function(e){console.warn("heroVideo could not be played. YouTube error",e.data); holder.remove()}
+    }});
+  }
+  if(window.YT && YT.Player) return build();
+  window.onYouTubeIframeAPIReady=build;
+  var tag=el("script"); tag.src="https://www.youtube.com/iframe_api"; document.head.append(tag);
+}
+function controls(player){
+  var bar=el("div",null,"heroCtl"), sound=el("button","Sound on"), pause=el("button","Pause"), muted=true, playing=true;
+  sound.type=pause.type="button";
+  sound.onclick=function(){muted=!muted; if(muted) player.mute(); else {player.unMute(); player.setVolume(80)} sound.textContent=muted?"Sound on":"Sound off"};
+  pause.onclick=function(){playing=!playing; if(playing) player.playVideo(); else player.pauseVideo(); pause.textContent=playing?"Pause":"Play"};
+  bar.append(sound,pause); $("top").append(bar);
 }
 // seconds from "750", "750s", "12:30", "1:02:15" or "12m30s"
 function seconds(v){
@@ -459,7 +515,7 @@ function seconds(v){
 }
 // start= (or t=) and end= added to the video link pick out part of it
 function clip(url){
-  var q={}; (str(url).split("#")[0].split("?")[1]||"").split("&").forEach(function(p){var i=p.indexOf("="); if(i>0) q[p.slice(0,i).toLowerCase()]=p.slice(i+1).replace(/%3a/gi,":")});
+  var q={}; str(url).split("#")[0].split(/[?&]/).slice(1).forEach(function(p){var i=p.indexOf("="); if(i>0) q[p.slice(0,i).toLowerCase()]=p.slice(i+1).replace(/%3a/gi,":")});
   var start=seconds(q.start||q.t), end=seconds(q.end), out=[];
   if(start) out.push("start="+start);
   if(end>start) out.push("end="+end);
@@ -547,6 +603,7 @@ function applyFeed(data){
   $("leaders").hidden=$("leadLink").hidden=!people.length;
 
   showPhoto(photoUrl(set.heroPhoto));
+  showVideo(str(set.heroVideo));
 
   // sermons arrive newest first
   var m=(data.sermons||[])[0];
