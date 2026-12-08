@@ -103,6 +103,17 @@ h1{font-size:clamp(2.7rem,5.4vw,4.9rem);font-weight:700;line-height:1;margin-bot
 <div id="count" role="timer"></div>
 <a class="btn line" id="nextJoin" target="_blank" rel="noopener" hidden>Join online</a>
 </div></div>
+<style>
+#news{background:var(--paper);padding:40px 0}
+#newsList{display:grid;gap:12px;margin-top:1rem}
+#newsList article{border-left:5px solid var(--sun);background:var(--wash);border-radius:0 14px 14px 0;padding:16px 20px;overflow-wrap:anywhere}
+#newsList article.urgent{border-color:#c0392b}
+#newsList p{white-space:pre-line}
+</style>
+<section id="news" hidden><div class="wrap">
+<h2>Announcements</h2>
+<div id="newsList"></div>
+</div></section>
 
 <svg class="liquid" style="background:var(--sun)" viewBox="0 0 1440 70" preserveAspectRatio="none" aria-hidden="true"><path fill="var(--wash)" d="M0 40C240 0 480 80 720 40S1200 0 1440 40V70H0Z"><animate attributeName="d" dur="9s" repeatCount="indefinite" values="M0 40C240 0 480 80 720 40S1200 0 1440 40V70H0Z;M0 30C240 70 480 0 720 30S1200 70 1440 30V70H0Z;M0 40C240 0 480 80 720 40S1200 0 1440 40V70H0Z"/></path></svg>
 <style>
@@ -153,8 +164,11 @@ h1{font-size:clamp(2.7rem,5.4vw,4.9rem);font-weight:700;line-height:1;margin-bot
 <style>
 .events{list-style:none;padding:0;display:grid;gap:12px;margin-top:2rem}
 .events li{display:grid;grid-template-columns:84px 1fr auto;gap:20px;align-items:center;background:var(--paper);border-radius:14px;padding:16px 20px}
+.events li>div{min-width:0;overflow-wrap:anywhere}.events .about{white-space:pre-line}
+.events img{display:block;max-width:min(100%,280px);max-height:320px;border-radius:10px;margin-top:10px}
+.acts{display:flex;flex-wrap:wrap;gap:8px}
 .date{text-align:center;font:700 2rem/1 'Cormorant Garamond',Georgia,serif;color:var(--violet)}.date small{display:block;font:500 .95rem Jost,sans-serif}
-@media(max-width:640px){.events li{grid-template-columns:64px 1fr}.events li>a{grid-column:2;justify-self:start}}
+@media(max-width:640px){.events li{grid-template-columns:64px 1fr}.events li>.acts{grid-column:2;justify-self:start}}
 </style>
 <svg class="liquid" style="background:var(--paper)" viewBox="0 0 1440 70" preserveAspectRatio="none" aria-hidden="true"><path fill="var(--wash)" d="M0 40C240 0 480 80 720 40S1200 0 1440 40V70H0Z"><animate attributeName="d" dur="9s" repeatCount="indefinite" values="M0 40C240 0 480 80 720 40S1200 0 1440 40V70H0Z;M0 30C240 70 480 0 720 30S1200 70 1440 30V70H0Z;M0 40C240 0 480 80 720 40S1200 0 1440 40V70H0Z"/></path></svg>
 <section id="events"><div class="wrap">
@@ -207,9 +221,9 @@ h1{font-size:clamp(2.7rem,5.4vw,4.9rem);font-weight:700;line-height:1;margin-bot
 <section id="find"><div class="wrap">
 <h2 class="reveal">Find us</h2>
 <div class="find">
-<div class="tilt spot reveal"><h3>Visit</h3><p>4 Harmony Hall Road, Gasparillo</p><a class="btn line" href="https://www.google.com/maps/search/?api=1&amp;query=4+Harmony+Hall+Road%2C+Gasparillo%2C+Trinidad" target="_blank" rel="noopener">Get directions</a></div>
-<div class="tilt spot reveal"><h3>Call</h3><p>1 (868) 735-8788</p><a class="btn line" href="tel:+18687358788">Call the church</a></div>
-<div class="tilt spot reveal"><h3>Email</h3><p>christiansanctuary25@gmail.com</p><a class="btn line" href="mailto:christiansanctuary25@gmail.com">Send an email</a></div>
+<div class="tilt spot reveal"><h3>Visit</h3><p id="cAddr">4 Harmony Hall Road, Gasparillo</p><a id="cMap" class="btn line" href="https://www.google.com/maps/search/?api=1&amp;query=4+Harmony+Hall+Road%2C+Gasparillo%2C+Trinidad" target="_blank" rel="noopener">Get directions</a></div>
+<div class="tilt spot reveal"><h3>Call</h3><p id="cPhone">1 (868) 735-8788</p><a id="cTel" class="btn line" href="tel:+18687358788">Call the church</a></div>
+<div class="tilt spot reveal"><h3>Email</h3><p id="cEmail">christiansanctuary25@gmail.com</p><a id="cMail" class="btn line" href="mailto:christiansanctuary25@gmail.com">Send an email</a></div>
 </div>
 </div></section>
 
@@ -221,7 +235,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:40px;justify-content:space-between}
 </style>
 <footer><div class="wrap">
 <div><svg width="72" height="72" viewBox="0 0 200 200" aria-hidden="true"><path fill="#e9b320" d="M100.0 4.0L106.5 60.0L100.0 60.0Z"/><path fill="#b98200" d="M100.0 4.0L93.5 60.0L100.0 60.0Z"/><path fill="#e9b320" d="M100.0 196.0L93.5 140.0L100.0 140.0Z"/><path fill="#b98200" d="M100.0 196.0L106.5 140.0L100.0 140.0Z"/><path fill="#e9b320" d="M198.0 102.0L150.0 107.5L150.0 102.0Z"/><path fill="#b98200" d="M198.0 102.0L150.0 96.5L150.0 102.0Z"/><path fill="#e9b320" d="M2.0 102.0L50.0 96.5L50.0 102.0Z"/><path fill="#b98200" d="M2.0 102.0L50.0 107.5L50.0 102.0Z"/><path fill="#e9b320" d="M155.2 46.8L137.5 71.6L133.9 68.1Z"/><path fill="#b98200" d="M155.2 46.8L130.4 64.5L133.9 68.1Z"/><path fill="#e9b320" d="M155.2 157.2L130.4 139.5L133.9 135.9Z"/><path fill="#b98200" d="M155.2 157.2L137.5 132.4L133.9 135.9Z"/><path fill="#e9b320" d="M44.8 157.2L62.5 132.4L66.1 135.9Z"/><path fill="#b98200" d="M44.8 157.2L69.6 139.5L66.1 135.9Z"/><path fill="#e9b320" d="M44.8 46.8L69.6 64.5L66.1 68.1Z"/><path fill="#b98200" d="M44.8 46.8L62.5 71.6L66.1 68.1Z"/><g fill="#e9b320"><path d="M68 87C68 79 75 73 98 70C95 73 93 74 91 75L98 75C94 78 92 79 89 80L96 81C90 86 82 87 68 87Z"/><circle cx="72" cy="73" r="4.5"/><g transform="matrix(-1 0 0 1 200 0)"><path d="M68 87C68 79 75 73 98 70C95 73 93 74 91 75L98 75C94 78 92 79 89 80L96 81C90 86 82 87 68 87Z"/><circle cx="72" cy="73" r="4.5"/></g></g><rect x="52" y="103" width="96" height="5" rx="2.5" fill="#b98200"/><path fill="#e9b320" d="M66 89H134V96H128V124H129V132H121V124H79V132H71V124H72V96H66Z"/><rect x="80" y="111" width="40" height="8" fill="none" stroke="#fff4cf" stroke-width="1.8"/><rect x="58" y="101" width="84" height="3" fill="#b98200"/></svg><h3>The Christian Sanctuary</h3><p>I am Sanctuary. We are Sanctuary.<br>Word &middot; Worship &middot; Fellowship</p></div>
-<div><h3>Visit or call</h3><p>4 Harmony Hall Road, Gasparillo<br>1 (868) 735-8788</p></div>
+<div><h3>Visit or call</h3><p><span id="fAddr">4 Harmony Hall Road, Gasparillo</span><br><span id="fPhone">1 (868) 735-8788</span></p></div>
 <div><h3>Follow us</h3><p id="socials"></p></div>
 <div><h3>Giving</h3><p>Ways to give to be added</p></div>
 </div></footer>
@@ -232,7 +246,8 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:40px;justify-content:space-between}
 // EDIT YOUR CHURCH DETAILS HERE
 var SITE = {
   appUrl: "https://dieffg.github.io/church/",
-  dataUrl: "",   // optional web address returning JSON with "sermon" and/or "events"
+  // The church app's public feed. The same Google Sheet updates the app and this website.
+  feedUrl: "https://script.google.com/macros/s/AKfycbya-d42b5a7KZ7A0UgXSPFohZI4_n-5RqILqeeZlmbTdUQfr2vrtV9FdmWnMOC2ey62/exec",
   bibleStudyLink: "https://meet.google.com/jmt-qqow-uzi",   // online Bible study meeting
   socials: {     // paste a link to make its button appear
     YouTube: "https://youtube.com/@thechristiansanctuary",
@@ -253,7 +268,7 @@ var SITE = {
     ["Men","Brotherhood, honest talk and service."],
     ["Serve","Use your gifts in worship, welcome, administration, outreach and more."]
   ],
-  events: []     // special events: {date:"YYYY-MM-DD", title:"", detail:""}
+  events: []     // filled from the Events sheet
 };
 
 var DAYS = ["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
@@ -293,6 +308,9 @@ function tick(){
   $("wall").style.setProperty("--sky", h<5||h>=19 ? "#8a6bc9" : h<9 ? "#ffb199" : h<16 ? "#ffc845" : "#ff9152");
 }
 
+function web(u){return /^https:\/\//i.test(u||"")}
+function out(label,url){var a=el("a",label,"btn line"); a.href=url; a.target="_blank"; a.rel="noopener"; return a}
+
 function render(){
   $("cards").replaceChildren.apply($("cards"), SITE.services.map(function(s){
     var c=el("article",null,"tilt spot reveal");
@@ -305,14 +323,26 @@ function render(){
   $("groups").replaceChildren.apply($("groups"), SITE.groups.map(function(g){
     var d=el("details"); d.append(el("summary",g[0]), el("p",g[1])); return d}));
   var now=ttNow(), today=now.toISOString().slice(0,10);
-  var regular=SITE.services.map(function(s){return {date:nextAt(s,now).toISOString().slice(0,10), title:s.name, detail:DAYS[s.day]+" at "+clock(s.time)+", "+s.where, regular:true}});
-  var list=regular.concat(SITE.events).filter(function(e){return e.date>=today}).sort(function(a,b){return a.date.localeCompare(b.date)});
+  var regular=SITE.services.map(function(s){return {date:nextAt(s,now).toISOString().slice(0,10), time:s.time, title:s.name, detail:DAYS[s.day]+" at "+clock(s.time)+", "+s.where, regular:true}});
+  // a sheet event with the same name and day as a regular gathering replaces it
+  var special=SITE.events.filter(function(e){return e.date>=today});
+  var list=regular.filter(function(r){return !special.some(function(e){return e.date===r.date && e.title.toLowerCase()===r.title.toLowerCase()})})
+    .concat(special).sort(function(a,b){return a.date.localeCompare(b.date)||(a.time||"").localeCompare(b.time||"")});
   $("eventList").replaceChildren.apply($("eventList"), list.map(function(e){
     var li=el("li"), when=new Date(e.date+"T12:00:00Z"), box=el("div",String(when.getUTCDate()),"date");
     box.append(el("small",when.toLocaleString("en",{month:"short",timeZone:"UTC"})));
     var info=el("div"); info.append(el("h3",e.title), el("p",e.detail||""));
+    if(e.about) info.append(el("p",e.about,"about"));
+    if(web(e.flyer)){
+      var pic=el("img"); pic.src=e.flyer; pic.alt="Flyer for "+e.title; pic.loading="lazy"; pic.referrerPolicy="no-referrer";
+      pic.onerror=function(){pic.remove()}; info.append(pic);
+    }
     li.className="reveal"; li.append(box,info);
-    if(!e.regular){var a=el("a","RSVP","btn line"); a.href=SITE.appUrl; a.target="_blank"; a.rel="noopener"; li.append(a)}
+    if(!e.regular){
+      var acts=el("div",null,"acts"); acts.append(out("RSVP",SITE.appUrl));
+      if(web(e.link)) acts.append(out("More details",e.link));
+      li.append(acts);
+    }
     return li}));
   $("socials").replaceChildren.apply($("socials"), Object.keys(SITE.socials).filter(function(k){return /^https:/.test(SITE.socials[k])}).map(function(k){
     var a=el("a",k,"btn line"); a.href=SITE.socials[k]; a.target="_blank"; a.rel="noopener"; return a}));
@@ -320,6 +350,8 @@ function render(){
   if(s.title){$("sTitle").textContent=s.title; $("sMeta").textContent=[s.speaker,s.scripture].filter(Boolean).join(", ")}
   if(/^[\w-]{11}$/.test(s.youtubeId||"")){
     var f=el("iframe"); f.src="https://www.youtube-nocookie.com/embed/"+s.youtubeId; f.title=s.title||"Latest message"; f.allowFullscreen=true; $("screen").replaceChildren(f)}
+  else if(web(s.video)||web(s.audio)){
+    var box=el("p",s.title); box.append(el("br"),el("br"),out(web(s.video)?"Watch this message":"Listen to this message", web(s.video)?s.video:s.audio)); $("screen").replaceChildren(box)}
 }
 
 document.querySelectorAll("[data-app]").forEach(function(a){a.href=SITE.appUrl; a.target="_blank"; a.rel="noopener"});
@@ -378,11 +410,104 @@ if(still) document.querySelectorAll("svg").forEach(function(v){if(v.pauseAnimati
 
 render(); effects(); tick(); setInterval(tick,30000);
 
-if(SITE.dataUrl) fetch(SITE.dataUrl).then(function(r){if(!r.ok)throw new Error(r.status);return r.json()}).then(function(d){
-  if(d.sermon) SITE.sermon=d.sermon;
-  if(Array.isArray(d.events)){SITE.events=d.events; }
-  render(); effects();
-}).catch(function(err){console.warn("Live content not loaded:",err)});
+// ---- live content from the church app's Google Sheet ----
+function str(v){return v==null?"":String(v).trim()}
+function youtubeId(u){var m=str(u).match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?(?:.*&)?v=|live\/|embed\/|shorts\/))([\w-]{11})/);return m?m[1]:""}
+// "10 AM" or "7:30 PM" or "19:30" becomes "HH:MM"
+function time24(v){
+  var m=str(v).match(/^(\d{1,2})(?::(\d{2}))?\s*([ap])?\.?\s*(m\.?)?$/i); if(!m) return "";
+  var h=+m[1], min=m[2]||"00", ap=(m[3]||"").toLowerCase();
+  if(ap){if(h<1||h>12) return ""; h=h%12+(ap==="p"?12:0)}
+  else if(!m[2]) return "";
+  if(h>23||+min>59) return "";
+  return (h<10?"0":"")+h+":"+min;
+}
+// move a repeating event forward to its next date
+function nextDate(date, repeats, today){
+  var step=str(repeats).toLowerCase(), d=new Date(date+"T12:00:00Z");
+  if(isNaN(d)) return "";
+  var first=d.getUTCDate(), n=0, out=date;
+  while(out<today && n<1000){
+    n++;
+    if(step==="daily") d.setUTCDate(d.getUTCDate()+1);
+    else if(step==="weekly") d.setUTCDate(d.getUTCDate()+7);
+    else if(step==="biweekly"||step==="fortnightly") d.setUTCDate(d.getUTCDate()+14);
+    else if(step==="monthly"||step==="yearly"||step==="annually"){
+      var base=new Date(date+"T12:00:00Z"), add=step==="monthly"?n:n*12;
+      d=new Date(Date.UTC(base.getUTCFullYear(), base.getUTCMonth()+add, 1, 12));
+      var last=new Date(Date.UTC(d.getUTCFullYear(), d.getUTCMonth()+1, 0)).getUTCDate();
+      d.setUTCDate(Math.min(first,last));
+    }
+    else break;
+    out=d.toISOString().slice(0,10);
+  }
+  return out;
+}
+function applyFeed(data){
+  var today=ttNow().toISOString().slice(0,10), set=data.settings||{};
+
+  // contact details (the app's untouched sample values are ignored)
+  var addr=str(set.churchAddress), phone=str(set.churchPhone), mail=str(set.churchEmail);
+  if(addr && !/123 Faith Street/i.test(addr)){
+    $("cAddr").textContent=$("fAddr").textContent=addr;
+    $("cMap").href="https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(addr.replace(/^No\.?\s*/i,"")+", Trinidad");
+    SITE.services.forEach(function(s){if(!s.online) s.where=addr});
+  }
+  if(phone && !/555/.test(phone.replace(/\D/g,"").slice(-7,-4))){
+    var n=phone.replace(/\D/g,""); if(n.length===7) n="1868"+n; else if(n.length===10) n="1"+n;
+    $("cPhone").textContent=$("fPhone").textContent=phone; $("cTel").href="tel:+"+n;
+  }
+  if(/^[^\s@?&]+@[^\s@?&]+\.[^\s@?&]+$/.test(mail) && mail!=="info@christiansanctuary.org"){
+    $("cEmail").textContent=mail; $("cMail").href="mailto:"+mail;
+  }
+
+  // service names, times and the Bible study link
+  SITE.services.forEach(function(s,i){
+    var k="svc"+(i+1), name=str(set[k+"Name"]).replace(/\s*\(.*\)\s*$/,""), t=time24(set[k+"Time"]);
+    if(name) s.name=name;
+    if(t) s.time=t;
+  });
+  if(web(str(set.svc2Link))) SITE.bibleStudyLink=str(set.svc2Link);
+
+  if(Array.isArray(data.events)) SITE.events=data.events.map(function(e){
+    var date=nextDate(str(e.date), e.recurring, today), t=time24(e.time), end=time24(e.endtime);
+    var detail=[];
+    if(date){
+      var day=DAYS[new Date(date+"T12:00:00Z").getUTCDay()];
+      detail.push(day+(t?" at "+clock(t):"")+(t&&end?" to "+clock(end):""));
+    }
+    if(str(e.location)) detail.push(str(e.location));
+    return {date:date, time:t, title:str(e.title).replace(/\s+/g," "), detail:detail.join(", "), about:str(e.description), flyer:str(e.flyer), link:str(e.link)};
+  }).filter(function(e){return e.title && e.date>=today});
+
+  // sermons arrive newest first
+  var m=(data.sermons||[])[0];
+  if(m){
+    var when=str(m.date) && new Date(str(m.date)+"T12:00:00Z");
+    var shown=when && !isNaN(when) ? when.toLocaleDateString("en-GB",{day:"numeric",month:"long",year:"numeric",timeZone:"UTC"}) : "";
+    SITE.sermon={title:str(m.title), speaker:str(m.speaker), scripture:[str(m.scripture),shown].filter(Boolean).join(", "),
+      youtubeId:youtubeId(m.videourl), video:str(m.videourl), audio:str(m.audiourl)};
+  }
+
+  var order={urgent:0,high:1,normal:2,low:3};
+  var notes=(data.notices||[]).filter(function(n){return (!str(n.startdate)||str(n.startdate)<=today) && str(n.audience)!=="Members"})
+    .sort(function(a,b){var x=order[str(a.priority).toLowerCase()], y=order[str(b.priority).toLowerCase()]; return (x==null?2:x)-(y==null?2:y)});
+  $("newsList").replaceChildren.apply($("newsList"), notes.map(function(n){
+    var art=el("article",null,str(n.priority).toLowerCase()==="urgent"?"urgent":"");
+    art.append(el("h3",str(n.title)), el("p",str(n.content))); return art}));
+  $("news").hidden=!notes.length;
+
+  render(); effects(); tick();
+}
+// same request the app makes; if it fails, the built-in content stays on screen
+function loadFeed(){
+  if(!SITE.feedUrl) return;
+  fetch(SITE.feedUrl,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({action:"getPublicData",args:[]}),credentials:"omit"})
+    .then(function(r){if(!r.ok)throw new Error(r.status);return r.json()})
+    .then(function(r){if(!r.ok||!r.data)throw new Error(r.error||"No data");applyFeed(r.data)})
+    .catch(function(err){console.warn("Live content not loaded:",err)});
+}
+loadFeed();
 </script>
 </body>
 </html>
